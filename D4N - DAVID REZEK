@@ -1,0 +1,98 @@
+set cut_paste_input [stack 0]
+version 15.0 v5
+push $cut_paste_input
+Colorspace {
+ colorspace_out AlexaV3LogC
+ name Colorspace5
+ selected true
+ xpos 574
+ ypos -4584
+}
+Expression {
+ expr0 "((r**(1/gamma))-pivot)*multiply + pivot"
+ expr1 "((g**(1/gamma))-pivot)*multiply + pivot"
+ expr2 "((b**(1/gamma))-pivot)*multiply + pivot"
+ name yContrast7
+ selected true
+ xpos 574
+ ypos -4542
+ addUserKnob {20 User}
+ addUserKnob {7 gamma}
+ gamma 2.5
+ addUserKnob {7 pivot}
+ addUserKnob {7 multiply}
+ multiply 0.2
+}
+Expression {
+ expr0 "r + yAdd.0 - yAdd.1 + yAdd.3"
+ expr1 "g + yAdd.3"
+ expr2 "b + yAdd.2 - yAdd.1 + yAdd.3"
+ name yPrinterLights_
+ selected true
+ xpos 574
+ ypos -4496
+ addUserKnob {20 User}
+ addUserKnob {19 yAdd l "Printer Lights"}
+ yAdd {0 0 0.03 0}
+ addUserKnob {6 yAdd_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 yAdd_panelDropped_1 l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 yAdd_panelDropped_1_1 l "panel dropped state" -STARTLINE +HIDDEN}
+}
+Expression {
+ temp_name0 tempR
+ temp_expr0 " (expGain.3*expGain.0/expGain.1) * (r > 5.367655 * 0.010591 + 0.092809 ? ( 10**((r - 0.385537) / 0.247190) - 0.052272) / 5.555556: (r - 0.092809) / 5.367655)"
+ temp_name1 tempG
+ temp_expr1 "(expGain.3) * (g > 5.367655 * 0.010591 + 0.092809 ? ( 10**((g - 0.385537) / 0.247190) - 0.052272) / 5.555556: (g - 0.092809) / 5.367655)"
+ temp_name2 tempB
+ temp_expr2 " (expGain.3*expGain.2/expGain.1) * (b > 5.367655 * 0.010591 + 0.092809 ? ( 10**((b - 0.385537) / 0.247190) - 0.052272) / 5.555556: (b - 0.092809) / 5.367655)"
+ expr0 "clamp( \n    (tempR > 0.010591) ? 0.247190 * log10(5.555556 * tempR + 0.052272) + 0.385537: 5.367655 * tempR + 0.092809\n)"
+ expr1 "clamp( \n    (tempG > 0.010591) ? 0.247190 * log10(5.555556 * tempG + 0.052272) + 0.385537: 5.367655 * tempG + 0.092809\n)"
+ expr2 "clamp( \n    (tempB > 0.010591) ? 0.247190 * log10(5.555556 * tempB + 0.052272) + 0.385537: 5.367655 * tempB + 0.092809\n)"
+ name LogC_Exposure_11
+ selected true
+ xpos 574
+ ypos -4451
+ addUserKnob {20 User}
+ addUserKnob {19 expGain l "LogC Exposure"}
+ expGain {1 1 1 0.5}
+ addUserKnob {6 expGain_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+}
+Colorspace {
+ colorspace_in AlexaV3LogC
+ name Colorspace6
+ selected true
+ xpos 574
+ ypos -4408
+}
+StickyNote {
+ inputs 0
+ name StickyNote5
+ label "Gamma flattens it first for D4N and then gain down with the multiply. \n"
+ selected true
+ xpos 674
+ ypos -4549
+}
+StickyNote {
+ inputs 0
+ name StickyNote6
+ label "Printer lights whenever you gain up on red, it automatically lowers blue/green to compensate for the light/exposure gain so its always balanced luminance wise"
+ selected true
+ xpos 674
+ ypos -4499
+}
+StickyNote {
+ inputs 0
+ name StickyNote7
+ label "same as linear exposure but log"
+ selected true
+ xpos 691
+ ypos -4454
+}
+StickyNote {
+ inputs 0
+ name StickyNote8
+ label "Glass Onion, Brick, Pokerface"
+ selected true
+ xpos 688
+ ypos -4411
+}
